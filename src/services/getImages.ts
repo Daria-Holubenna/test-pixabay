@@ -17,7 +17,11 @@ export default async function getImages({ name, pagination }: GetImagesParams) {
     });
     const url = `https://pixabay.com/api/?${searchParams}`
     const {data} = await axios.get(url);
+    console.log(data);
+    
     return data;
+    
 }
+
 
 

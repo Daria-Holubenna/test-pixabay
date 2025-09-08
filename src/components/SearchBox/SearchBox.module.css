@@ -1,0 +1,22 @@
+
+.clearBtn,
+ .submit{
+    width: 260px;
+    background-color: #ffffff;
+    color: blueviolet;
+}
+.formSearch{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    /* margin-bottom: 5px; */
+    padding: 15px;
+}
+
+.input-search{
+    
+    padding-left: 13px;
+    border-radius: 15px;
+    height: 30px;
+    font-size: 15px;
+}

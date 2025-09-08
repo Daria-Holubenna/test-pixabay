@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import type { ChangeEvent } from "react";
+import css from './SearchBox.module.css';
 interface SearchBoxProps {
   onSubmit: (value: string) => void;
 }
@@ -21,18 +22,17 @@ export default function SearchBox({ onSubmit }: SearchBoxProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className={css.formSearch}>
       <input
+      className={css['input-search']}
         type="text"
         name="search"
         value={search}
         onChange={handleChange}
         ref={inputRef}
       />
-      <button type="button" onClick={handleClickClear}>
-        Clear
-      </button>
-      <button type="submit">Submit</button>
+      <button className={css.clearBtn} type="button" onClick={handleClickClear}>Clear</button>
+      <button className={css.submit} type="submit">Submit</button>
     </form>
   );
 }
