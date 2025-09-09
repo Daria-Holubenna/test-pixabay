@@ -1,21 +1,23 @@
-import type ImageItem from '../../types/imageItem';
-import css from './GalleryList.module.css'
-
+import type ImageItem from "../../types/imageItem";
+import css from "./GalleryList.module.css";
+import ListItem from "./ListItem";
 interface GalleryListProps {
-    onImageClick: (imageUrl: string) => void;
-       imageList: ImageItem[]; 
+  imageList: ImageItem[];
 }
-
-export default function GalleryList({onImageClick, imageList}:GalleryListProps){
-    return (
-        <ul className={css.list}>
-            {imageList.map(({ webformatURL, tags, likes, id, largeImageURL}:ImageItem) => (
-                <li className={css['list-item']} key={id} onClick={()=>onImageClick(largeImageURL)}>
-                    <img src={webformatURL}/>
-                    <p>{tags}</p>
-                    <p>🤍{likes}🤍</p>
-                </li>
-            ))}
-        </ul>
-    )
+export default function GalleryList({ imageList }: GalleryListProps) {
+  return (
+    <ul className={css.list}>
+      {imageList.map(
+        ({ webformatURL, tags, likes, id, largeImageURL }: ImageItem) => (
+          <ListItem
+            key={id}
+            webformatURL={webformatURL}
+            tags={tags}
+            likes={likes}
+            largeImageURL={largeImageURL}
+          />
+        )
+      )}
+    </ul>
+  );
 }
